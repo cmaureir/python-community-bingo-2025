@@ -6,14 +6,15 @@ from pyodide.ffi import create_proxy
 # Bingo squares' text
 
 SQUARES = [
-    "Attended a Python local meetup", "Won a book in a raffle or event", "Put new stickers on my laptop", "Gave or attended a talk or workshop", "Became friends with Pythonists",
-    "Visited a new city thanks to Python", "Donated to the PSF", "Contributed to open source", "Volunteered at a Python event", "Helped someone learn Python",
-    "Learned a new Python library", "Got cool swag from a sponsor", "Love for Python", "Expressed public thanks to someone in the community", "Collaborated on a Python project",
-    "Attended a Python conference", "Joined a Python community online", "Donated to a Python community initiative", "Asked my employer to sponsor a Python event", "Felt inspired by a talk",
-    "Mentored or was mentored", "Asked a question at an event", "Supported a Python diversity initiative", "Tried a new Python tool", "Felt proud to be part of the Python community"
+    "Contributed to open source", "Attended a Python conference", "Helped someone learn Python", "Got cool swag from a sponsor", "Asked a question at an event",
+    "Put new stickers on my laptop", "Felt inspired by a talk", "Joined a Python community online", "Donated to the PSF", "Learned a new Python library",
+    "Volunteered at a Python event", "Became friends with Pythonists", "Love for Python", "Mentored or was mentored", "Visited a new city thanks to Python",
+    "Tried a new Python tool", "Asked my employer to sponsor a Python event", "Attended a Python local meetup", "Collaborated on a Python project", "Won a book in a raffle or event",
+    "Gave or attended a talk or workshop", "Donated to a Python community initiative", "Expressed public thanks to someone in the community", "Felt proud to be part of the Python community", "Supported a Python diversity initiative"
 ]
 
-STORAGE_KEY = "python_community_bingo_state"
+# Year-specific key so last edition's saved board doesn't map onto the new layout
+STORAGE_KEY = "python_community_bingo_2026_state"
 
 # State management
 
@@ -200,7 +201,7 @@ async def on_download(e):
 async def main():
     # Set intro text
     document.getElementById("intro-title").innerText = "Welcome to the Python Holiday Bingo!"
-    document.getElementById("intro-body").innerText = "Celebrate the end of 2025 by marking off your Python community achievements. This is a community initiative in support of the Python Software Foundation (PSF). Can you get a bingo? Share your card and consider donating to support our ecosystem!"
+    document.getElementById("intro-body").innerText = "Celebrate the end of 2026 by marking off your Python community achievements. This is a community initiative in support of the Python Software Foundation (PSF). Can you get a bingo? Share your card and consider donating to support our ecosystem!"
     render_grid()
     
     # Event Listeners
