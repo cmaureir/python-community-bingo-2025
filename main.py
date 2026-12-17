@@ -1,4 +1,5 @@
 import json
+import random
 import asyncio
 from pyscript import document, window
 from pyodide.ffi import create_proxy
@@ -15,6 +16,8 @@ SQUARES = [
 
 # Year-specific key so last edition's saved board doesn't map onto the new layout
 STORAGE_KEY = "python_community_bingo_2026_state"
+ORDER_KEY = "python_community_bingo_2026_order"
+CENTER = 12
 
 # State management
 
@@ -31,8 +34,30 @@ def load_state():
 def save_state(state):
     window.localStorage.setItem(STORAGE_KEY, json.dumps(state))
 
+def load_order():
+    stored = window.localStorage.getItem(ORDER_KEY)
+    if stored:
+        try:
+            order = json.loads(stored)
+            # Only trust a saved order that holds exactly the current squares
+            if sorted(order) == sorted(SQUARES) and order[CENTER] == SQUARES[CENTER]:
+                return order
+        except:
+            pass
+    return list(SQUARES)
+
+def save_order(order):
+    window.localStorage.setItem(ORDER_KEY, json.dumps(order))
+
+def shuffled_order():
+    # Shuffle every square except the center one, which stays put
+    others = SQUARES[:CENTER] + SQUARES[CENTER + 1:]
+    random.shuffle(others)
+    return others[:CENTER] + [SQUARES[CENTER]] + others[CENTER:]
+
 # Global state
 current_state = load_state()
+current_order = load_order()
 
 # Logic
 
@@ -90,7 +115,7 @@ def render_grid():
     grid = document.getElementById("bingo-grid")
     grid.innerHTML = ""
     
-    for i, text in enumerate(SQUARES):
+    for i, text in enumerate(current_order):
         square = document.createElement("div")
         square.className = "bingo-square"
         square.innerText = text
@@ -114,10 +139,13 @@ def render_grid():
 # Button handler functions
 
 def on_reset(e):
-    global current_state
+    global current_state, current_order
     # Keep center square checked
     current_state = [False] * 12 + [True] + [False] * 12
     save_state(current_state)
+    # Give the board a fresh layout
+    current_order = shuffled_order()
+    save_order(current_order)
     render_grid()
     document.getElementById("celebration-banner").classList.add("hidden")
 
